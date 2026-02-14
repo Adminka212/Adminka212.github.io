@@ -3,50 +3,461 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>❤️ Для тебя, любимая ❤️</title>
+    <title>❤️ Моя любовь ❤️</title>
     <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        * {
             margin: 0;
             padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            background-attachment: fixed;
             min-height: 100vh;
-            text-align: center;
+            overflow-x: hidden;
+            position: relative;
         }
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+        /* Фоновые сердечки */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
         }
-        h1 {
-            color: #ff4081;
-            font-size: 48px;
-        }
-        p {
-            font-size: 24px;
-            color: #333;
-            line-height: 1.6;
-        }
+
         .heart {
-            animation: pulse 1.5s infinite;
-            font-size: 60px;
-            color: #ff4081;
+            position: absolute;
+            color: rgba(255, 255, 255, 0.2);
+            animation: float 15s infinite ease-in-out;
         }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        /* Заголовок */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 56px;
+            color: #ff1493;
+            text-shadow: 0 2px 10px rgba(255, 20, 147, 0.3);
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        .header p {
+            font-size: 24px;
+            color: #fff;
+            margin-top: 10px;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         @keyframes pulse {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Карточки с сообщениями */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+        .card:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            padding: 25px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa5a5 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-header h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .card-header .emoji {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-body {
+            padding: 30px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .card-body p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.5s ease;
+        }
+
+        .card-body p.revealed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .card-footer {
+            padding: 20px;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+
+        .lock-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            color: #aaa;
+        }
+
+        .card.revealed .lock-icon {
+            color: #4caf50;
+        }
+
+        /* Кнопка открыть всё */
+        .open-all {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .open-all-btn {
+            background: linear-gradient(135deg, #ff4081 0%, #ff80ab 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 64, 129, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .open-all-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 64, 129, 0.6);
+        }
+
+        .open-all-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Финальное сообщение */
+        .final-message {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s ease;
+        }
+
+        .final-message.revealed {
+            opacity: 1;
+            transform: scale(1);
+            animation: heartBeat 1s ease;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        .final-message h2 {
+            font-size: 36px;
+            color: #ff1493;
+            margin-bottom: 20px;
+        }
+
+        .final-message p {
+            font-size: 20px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff4081;
+            margin-top: 20px;
+            display: block;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 40px;
+            }
+
+            .header p {
+                font-size: 18px;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .card-body p {
+                font-size: 16px;
+            }
+        }
+
+        /* Снегопад из сердец */
+        @keyframes snowfall {
+            to { transform: translateY(100vh) rotate(360deg); }
         }
     </style>
 </head>
 <body>
+    <div class="hearts-bg" id="heartsBg"></div>
+
     <div class="container">
-        <div class="heart">❤️</div>
-        <h1>С Днём Святого Валентина!</h1>
-        <p>Моя любимая, ты — самое прекрасное, что случалось со мной! 💕</p>
+        <div class="header">
+            <h1>❤️ Для моей Любимой ❤️</h1>
+            <p>С Днём Святого Валентина, моя радость!</p>
+        </div>
+
+        <div class="cards-container">
+            <div class="card" onclick="revealCard(this)">
+                <div class="card-header">
+                    <span class="emoji">💌</span>
+                    <h2>Письмо №1</h2>
+                </div>
+                <div class="card-body">
+                    <p>С самого первого дня, когда я тебя увидел, мое сердце забилось чаще. Ты изменила мою жизнь к лучшему, и я благодарен судьбе за каждый момент с тобой.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="lock-icon">🔒</span>
+                    <span>Нажми, чтобы открыть</span>
+                </div>
+            </div>
+
+            <div class="card" onclick="revealCard(this)">
+                <div class="card-header">
+                    <span class="emoji">💭</span>
+                    <h2>Мысли о тебе</h2>
+                </div>
+                <div class="card-body">
+                    <p>Каждое утро я просыпаюсь с мыслью о тебе. Твоя улыбка — это первое, что приходит мне в голову, и последнее, о чем я думаю перед сном. Ты — мое вдохновение.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="lock-icon">🔒</span>
+                    <span>Нажми, чтобы открыть</span>
+                </div>
+            </div>
+
+            <div class="card" onclick="revealCard(this)">
+                <div class="card-header">
+                    <span class="emoji">🌟</span>
+                    <h2>Что я в тебе люблю</h2>
+                </div>
+                <div class="card-body">
+                    <p>Я люблю твою доброту, твою искренность, твою способность видеть хорошее в людях. Я люблю, как ты смеёшься, как ты заботишься о других, и как ты делаешь меня лучше каждый день.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="lock-icon">🔒</span>
+                    <span>Нажми, чтобы открыть</span>
+                </div>
+            </div>
+
+            <div class="card" onclick="revealCard(this)">
+                <div class="card-header">
+                    <span class="emoji">🔮</span>
+                    <h2>Наши мечты</h2>
+                </div>
+                <div class="card-body">
+                    <p>Я мечтаю о нашем будущем вместе — о путешествиях, о доме, который мы построим, о детях, которых воспитаем. Я верю, что с тобой всё возможно, и я готов идти с тобой рука об руку по жизни.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="lock-icon">🔒</span>
+                    <span>Нажми, чтобы открыть</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="open-all">
+            <button class="open-all-btn" onclick="openAllCards()">Открыть все письма 💖</button>
+        </div>
+
+        <div class="final-message" id="finalMessage">
+            <h2>❤️ Ты — моя Вселенная ❤️</h2>
+            <p>Хочу, чтобы ты знала: ты — самое ценное, что у меня есть. Я люблю тебя больше слов, больше жизни, больше всего на свете. Спасибо, что ты есть у меня.</p>
+            <p>Будь со мной всегда. Я люблю тебя бесконечно.</p>
+            <span class="signature">Твой навсегда ❤️</span>
+        </div>
     </div>
+
+    <script>
+        // Создание фоновых сердечек
+        function createHearts() {
+            const heartsBg = document.getElementById('heartsBg');
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💓', '💝', '💘'];
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 30 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heartsBg.appendChild(heart);
+            }
+        }
+
+        // Открытие карточки
+        function revealCard(card) {
+            const paragraph = card.querySelector('p');
+            const lockIcon = card.querySelector('.lock-icon');
+            
+            if (!paragraph.classList.contains('revealed')) {
+                paragraph.classList.add('revealed');
+                lockIcon.textContent = '🔓';
+                card.classList.add('revealed');
+                
+                // Показать финальное сообщение после открытия всех
+                checkAllRevealed();
+            }
+        }
+
+        // Открыть все карточки
+        function openAllCards() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    const paragraph = card.querySelector('p');
+                    const lockIcon = card.querySelector('.lock-icon');
+                    
+                    if (!paragraph.classList.contains('revealed')) {
+                        paragraph.classList.add('revealed');
+                        lockIcon.textContent = '🔓';
+                        card.classList.add('revealed');
+                    }
+                }, index * 300);
+            });
+            
+            // Показать финальное сообщение
+            setTimeout(() => {
+                document.getElementById('finalMessage').classList.add('revealed');
+            }, cards.length * 300 + 500);
+        }
+
+        // Проверка открытия всех карточек
+        function checkAllRevealed() {
+            const cards = document.querySelectorAll('.card');
+            const allRevealed = Array.from(cards).every(card => 
+                card.querySelector('p').classList.contains('revealed')
+            );
+            
+            if (allRevealed) {
+                setTimeout(() => {
+                    document.getElementById('finalMessage').classList.add('revealed');
+                }, 800);
+            }
+        }
+
+        // Инициализация
+        window.onload = function() {
+            createHearts();
+            
+            // Добавить звуковое сопровождение при клике (опционально)
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    if (!this.querySelector('p').classList.contains('revealed')) {
+                        // Можно добавить звук открытия
+                        console.log('Карточка открыта!');
+                    }
+                });
+            });
+        };
+    </script>
 </body>
 </html>
